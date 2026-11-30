@@ -101,5 +101,18 @@ if ($('#rec-list')) {
     : [1, 2, 3].map(() => `<figure class="rec vuota"><blockquote>Qui andrà il testo di una recensione vera, copiata da Google.</blockquote><figcaption><strong>Nome dell'autore</strong><span>Data della recensione</span></figcaption></figure>`)).join('');
 }
 
+/* ---------- eventi (home) ---------- */
+if ($('#eventi-list') && CONFIG.eventi?.length) {
+  $('#eventi-list').innerHTML = CONFIG.eventi.map((e) => `
+    <article class="evento">
+      <p class="ev-quando">${esc(e.quando)}</p>
+      <h3>${esc(e.titolo)}</h3>
+      <ul>${(e.dettagli || []).map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+      ${WA ? `<a class="btn btn-giallo" href="${esc(waLink(WA, e.messaggio || 'Ciao! Vorrei informazioni sull\'evento.'))}" target="_blank" rel="noopener">Iscriviti su WhatsApp</a>`
+           : '<a class="btn btn-giallo" href="contatti.html">Chiedi informazioni</a>'}
+    </article>`).join('');
+  $('#eventi').hidden = false;
+}
+
 /* ---------- prenotazione ---------- */
 if ($('#booking')) initBooking($('#booking'));

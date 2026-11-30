@@ -16,7 +16,7 @@ export function header(pagina) {
   return `
   <a class="skip" href="#main">Vai al contenuto</a>
   <header class="top" id="top">
-    <a class="brand" href="index.html" aria-label="${esc(CONFIG.centro.nome)}, pagina iniziale">${MARCHIO}<span>Centro Sportivo<em>di Covo</em></span></a>
+    <a class="brand" href="index.html" aria-label="${esc(CONFIG.centro.nome)}, pagina iniziale">${MARCHIO}<span>Centro Sportivo<em>LooP</em></span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr">Apri il menu</span></button>
     <nav class="nav" id="nav" aria-label="Principale">
       ${link}
@@ -31,7 +31,7 @@ export function footer() {
   <footer class="footer">
     <div class="wrap footer-grid">
       <div>
-        <p class="f-nome">Centro Sportivo<em>di Covo</em></p>
+        <p class="f-nome">Centro Sportivo<em>LooP</em></p>
         <p>${C.indirizzo ? esc(C.indirizzo) : 'Covo (BG)'}${C.telefono ? '<br>' + esc(C.telefono) : ''}${C.email ? '<br>' + esc(C.email) : ''}</p>
       </div>
       <nav aria-label="Footer">

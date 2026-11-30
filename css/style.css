@@ -90,12 +90,19 @@ p { margin: 0 0 1em; max-width: 62ch; }
 @keyframes traccia { to { stroke-dashoffset: 0; } }
 .hl { fill: #fff; opacity: 0; transition: opacity .25s; }
 .meta:hover .hl, .meta:focus-visible .hl { opacity: .14; }
-.pin rect { fill: var(--gesso); transition: fill .2s; }
-.pin text { font: 600 15px var(--sans); fill: var(--bosco); }
-.pin:hover rect, .pin:focus-visible rect { fill: var(--giallo); }
+.mappa a { cursor: pointer; }
+.pin .base { fill: var(--gesso); transition: fill .2s; }
+.pin text { font: 600 17px var(--sans); fill: var(--bosco); }
+.pin:hover .base, .pin:focus-visible .base { fill: #fff; }
+.glow { fill: none; stroke: #fff; stroke-width: 4; opacity: .25; pointer-events: none; animation: respiro 3.2s ease-in-out infinite; transition: opacity .25s, stroke-width .25s; }
+@keyframes respiro { 0%, 100% { opacity: .2; } 50% { opacity: .95; } }
+.mappa a:hover .glow, .mappa a:focus-visible .glow { animation: none; opacity: 1; stroke-width: 5; }
+.area:hover > rect:first-of-type, .area:focus-visible > rect:first-of-type { filter: brightness(1.06); }
+.mappa-hint { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 14px; border-radius: 999px; background: rgba(230, 207, 59, .14); color: #F3E9A6; font-size: 14px; font-weight: 600; }
+.mappa-hint svg { width: 18px; height: 18px; flex: none; }
 .pin-bar text { font: 400 34px var(--serif); fill: var(--bosco); }
 .pin-bar text.bagni { font: 600 14px var(--sans); fill: var(--muted); }
-.pin-bar:hover rect, .area:hover rect:first-child { filter: brightness(1.04); }
+.pin-bar:hover rect { filter: brightness(1.05); }
 .via { font: 500 13px var(--sans); fill: #6B776A; }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
@@ -137,6 +144,18 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .ph span { font-size: 13px; opacity: .8; }
 .ph b { font: 400 24px/1.15 var(--serif); max-width: 22ch; }
 .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- eventi ---------- */
+.eventi { background: var(--bosco-2); color: var(--gesso); padding-block: clamp(48px, 6vw, 80px); }
+.eventi[hidden] { display: none; }
+.eventi h2 { margin-bottom: 24px; }
+.eventi-list { display: grid; gap: 16px; }
+.evento { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) auto; gap: 8px 32px; align-items: center; padding: 24px 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+.ev-quando { margin: 0; font-weight: 700; color: var(--giallo); }
+.evento h3 { font-size: clamp(26px, 2.6vw, 34px); }
+.evento ul { grid-column: 2; margin: 0; padding: 0; list-style: none; color: #D4DECF; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; }
+.evento .btn { grid-column: 3; grid-row: 1 / 3; }
+@media (max-width: 860px) { .evento { grid-template-columns: minmax(0, 1fr); } .evento ul, .evento .btn { grid-column: 1; grid-row: auto; justify-self: start; } }
 
 /* ---------- il centro ---------- */
 .centro-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; }
@@ -286,6 +305,7 @@ a.c-whatsapp:hover { border-color: var(--giallo); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .glow { animation: none; opacity: .7; }
   .linea { animation: none; stroke-dashoffset: 0; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
