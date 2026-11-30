@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro Sportivo di Covo — calcio, tennis, bar e feste</title>
+<meta name="description" content="Campo coperto per calcio e tennis, bar, la tenda per feste ed eventi e parco giochi a Covo (BG). Prenota il campo online in meno di un minuto.">
+<!-- DA SOSTITUIRE con il dominio definitivo -->
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Centro Sportivo di Covo — calcio, tennis, bar e feste">
+<meta property="og:description" content="Campo coperto per calcio e tennis, bar, la tenda per feste ed eventi e parco giochi a Covo (BG). Prenota il campo online in meno di un minuto.">
+<meta property="og:image" content="assets/images/og-image.jpg"><!-- DA CREARE: 1200x630 -->
+<meta name="theme-color" content="#1E3B2F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Centro Sportivo di Covo",
+  "description": "Centro sportivo con campo coperto per calcio e tennis, bar, tenda per eventi e parco giochi.",
+  "address": { "@type": "PostalAddress", "streetAddress": "Via della Repubblica 13", "postalCode": "24050", "addressLocality": "Covo", "addressRegion": "BG", "addressCountry": "IT" },
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "Calcio", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Tennis", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Bar", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Parco giochi", "value": true }
+  ]
+}
+</script>
+</head>
+<body data-page="home">
+<!-- Header, footer e pulsanti fissi vengono inseriti da js/layout.js -->
+<main id="main">
+<section class="hero" id="inizio">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <h1>Non è solo sport. È il posto dove ci si ritrova.</h1>
+      <p class="hero-lead">Calcio e tennis al coperto, il bar, la tenda per le feste e il parco giochi per i più piccoli. Tutto in un unico posto, a Covo.</p>
+      <div class="ctas">
+        <a class="btn btn-giallo" href="prenota.html">Prenota un campo</a>
+        <a class="btn btn-linea" href="spazi.html">Scopri gli spazi</a>
+      </div>
+    </div>
+    <figure class="mappa">
+      <svg viewBox="0 0 800 1000" role="img" aria-labelledby="mappa-t">
+  <title id="mappa-t">Mappa del centro: campo coperto per calcio e tennis, parco giochi, la tenda, bar e bagni</title>
+  <defs>
+    <pattern id="righe-h" width="10" height="70" patternUnits="userSpaceOnUse"><rect width="10" height="35" fill="#4A8A59"/></pattern>
+    <clipPath id="cp-calcio"><polygon points="60,125 280,125 280,290 60,400"/></clipPath>
+    <clipPath id="cp-tennis"><polygon points="60,400 280,290 280,565 60,565"/></clipPath>
+    <g id="albero"><circle cx="6" cy="8" r="24" fill="#2B5539" opacity=".33"/><circle r="24" fill="#5E8F5A"/><circle cx="-7" cy="-8" r="10" fill="#7BA873"/></g>
+    <g id="ombrellone"><circle cx="4" cy="5" r="20" fill="#2B5539" opacity=".28"/><circle r="20"/><path d="M-20 0h40M0-20v40M-14-14l28 28M14-14l-28 28" stroke="#18211B" stroke-opacity=".12" stroke-width="1.4"/><circle r="2.5" fill="#18211B" opacity=".45"/></g>
+  </defs>
+
+  <rect width="800" height="1000" fill="#C9D7BD"/>
+  <!-- strade -->
+  <rect width="800" height="64" fill="#D5D9CB"/>
+  <path d="M0 32H744" stroke="#F4F6EE" stroke-width="3" stroke-dasharray="18 14"/>
+  <rect x="744" width="56" height="1000" fill="#D5D9CB"/>
+  <text class="via" transform="translate(778 520) rotate(90)" text-anchor="middle">Via della Repubblica</text>
+  <!-- cortile e vialetti -->
+  <rect x="40" y="586" width="704" height="58" fill="#E9E8DA"/>
+  <rect x="300" y="560" width="444" height="84" fill="#E9E8DA"/>
+
+  <!-- PARCO GIOCHI -->
+  <rect x="320" y="84" width="404" height="470" rx="18" fill="#B3CC9F"/>
+  <rect x="468" y="64" width="26" height="500" fill="#E9E8DA"/>
+  <a href="spazi.html#parco" class="area">
+    <rect x="540" y="300" width="170" height="150" rx="16" fill="#E8D9A6"/>
+    <rect x="560" y="318" width="18" height="62" rx="9" fill="#E6CF3B"/>
+    <path d="M600 330h56" stroke="#1E3B2F" stroke-width="4" stroke-linecap="round"/>
+    <rect x="609" y="340" width="13" height="8" rx="2" fill="#1E3B2F"/><rect x="634" y="340" width="13" height="8" rx="2" fill="#1E3B2F"/>
+    <circle cx="640" cy="408" r="24" fill="#3E7F86"/><path d="M640 384v48M616 408h48" stroke="#FBFCF7" stroke-width="3"/>
+    <rect x="566" y="398" width="44" height="34" rx="6" fill="#F1E6C2" stroke="#D7C48C"/>
+  </a>
+  <use href="#albero" x="362" y="140"/><use href="#albero" x="424" y="210"/><use href="#albero" x="366" y="300"/>
+  <use href="#albero" x="430" y="372"/><use href="#albero" x="372" y="460"/><use href="#albero" x="436" y="520"/>
+  <use href="#albero" x="556" y="128"/><use href="#albero" x="648" y="120"/><use href="#albero" x="696" y="196"/><use href="#albero" x="598" y="226"/>
+  <use href="#albero" x="704" y="528"/>
+  <rect x="500" y="250" width="8" height="34" rx="2" fill="#7C6A4A"/><rect x="500" y="420" width="8" height="34" rx="2" fill="#7C6A4A"/>
+  <a href="spazi.html#parco" class="pin"><rect x="545" y="468" width="140" height="32" rx="16"/><text x="615" y="489" text-anchor="middle">Parco giochi</text></a>
+
+  <!-- STRUTTURA COPERTA: calcio e tennis -->
+  <rect x="48" y="108" width="260" height="490" rx="22" fill="#2B5539" opacity=".3"/>
+  <rect x="40" y="100" width="260" height="490" rx="22" fill="#EEF0E8" stroke="#D3D8C9" stroke-width="2"/>
+  <path d="M40 149h12M40 198h12M40 247h12M40 296h12M40 345h12M40 394h12M40 443h12M40 492h12M40 541h12M288 149h12M288 198h12M288 247h12M288 296h12M288 345h12M288 394h12M288 443h12M288 492h12M288 541h12" stroke="#D3D8C9" stroke-width="2"/>
+
+  <a href="prenota.html#calcio" class="meta" aria-label="Prenota il calcio">
+    <g clip-path="url(#cp-calcio)">
+      <rect x="60" y="125" width="220" height="440" fill="#3F7A4E"/>
+      <rect x="60" y="125" width="220" height="440" fill="url(#righe-h)"/>
+      <rect class="linea" pathLength="1" x="70" y="135" width="200" height="420"/>
+      <path class="linea" pathLength="1" d="M70 345H270"/>
+      <circle class="linea" pathLength="1" cx="170" cy="345" r="38"/>
+      <rect class="linea" pathLength="1" x="115" y="135" width="110" height="60"/>
+      <rect class="linea" pathLength="1" x="145" y="135" width="50" height="22"/>
+      <path class="linea" pathLength="1" d="M136 195A38 38 0 0 0 204 195"/>
+      <circle cx="170" cy="178" r="3" fill="#F4F6EE"/>
+      <polygon class="hl" points="60,125 280,125 280,290 60,400"/>
+    </g>
+  </a>
+  <path d="M155 135V129H185V135" fill="none" stroke="#F4F6EE" stroke-width="3"/>
+
+  <a href="prenota.html#tennis" class="meta" aria-label="Prenota il tennis">
+    <g clip-path="url(#cp-tennis)">
+      <rect x="60" y="125" width="220" height="440" fill="#3E7F86"/>
+      <rect class="linea" pathLength="1" x="90" y="198" width="160" height="347"/>
+      <path class="linea" pathLength="1" d="M110 198V545M230 198V545"/>
+      <path class="linea" pathLength="1" d="M110 278H230M110 464H230M170 278V464"/>
+      <path d="M84 371H256" stroke="#18211B" stroke-width="3" opacity=".55"/>
+      <polygon class="hl" points="60,400 280,290 280,565 60,565"/>
+    </g>
+  </a>
+  <path d="M60 400 280 290" stroke="#F4F6EE" stroke-width="6" stroke-linecap="round" pointer-events="none"/>
+  <a href="prenota.html#calcio" class="pin"><rect x="122" y="228" width="96" height="32" rx="16"/><text x="170" y="249" text-anchor="middle">Calcio</text></a>
+  <a href="prenota.html#tennis" class="pin"><rect x="122" y="490" width="96" height="32" rx="16"/><text x="170" y="511" text-anchor="middle">Tennis</text></a>
+
+  <!-- LA TENDA -->
+  <rect x="58" y="658" width="362" height="170" rx="8" fill="#2B5539" opacity=".3"/>
+  <a href="tenda.html" class="area">
+    <rect x="50" y="650" width="370" height="170" rx="8" fill="#F7F3EA"/>
+    <path d="M140 735 50 650H420L330 735Z" fill="#18211B" opacity=".05"/>
+    <path d="M50 650 140 735 50 820M420 650 330 735 420 820M140 735H330" fill="none" stroke="#DCD6C6" stroke-width="2"/>
+  </a>
+  <a href="tenda.html" class="pin"><rect x="60" y="838" width="100" height="32" rx="16"/><text x="110" y="859" text-anchor="middle">La tenda</text></a>
+
+  <!-- BAR E BAGNI -->
+  <use href="#ombrellone" x="530" y="604" fill="#FBFCF7"/><use href="#ombrellone" x="590" y="596" fill="#E6CF3B"/>
+  <use href="#ombrellone" x="650" y="610" fill="#FBFCF7"/><use href="#ombrellone" x="708" y="598" fill="#E6CF3B"/>
+  <rect x="478" y="688" width="150" height="230" rx="6" fill="#2B5539" opacity=".3"/>
+  <a href="spazi.html#bar" class="pin-bar">
+    <rect x="470" y="680" width="150" height="168" rx="6" fill="#ECE6D6"/>
+    <path d="M470 784H620" stroke="#D3CBB5" stroke-width="2"/>
+    <text x="545" y="756" text-anchor="middle">Bar</text>
+    <rect x="470" y="852" width="150" height="58" rx="6" fill="#F4F5F0" stroke="#D3D8C9" stroke-width="2"/>
+    <text class="bagni" x="545" y="886" text-anchor="middle">Bagni</text>
+  </a>
+  <use href="#albero" x="684" y="790"/><use href="#albero" x="694" y="880"/>
+
+  <use href="#albero" x="232" y="900"/><use href="#albero" x="320" y="954"/><use href="#albero" x="96" y="952"/><use href="#albero" x="430" y="930"/>
+</svg>
+
+      <figcaption>Tocca il campo per prenotare calcio o tennis, oppure un'area per scoprirla.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band centro">
+  <div class="wrap centro-grid">
+    <div class="centro-text">
+      <h2>Un luogo, tante occasioni per viverlo.</h2>
+      <p>Al Centro Sportivo di Covo si viene per giocare e si resta per stare insieme. C'è chi prenota il campo per la partita della settimana, chi si ferma al bar per un caffè, chi festeggia un compleanno sotto la tenda mentre i bambini giocano al parco.</p>
+      <p>Sport, tempo libero e famiglie nello stesso posto, a due passi da casa.</p>
+    </div>
+    <figure class="ph ph-alta" data-foto="centro-bar.jpg"><span>Foto da inserire</span><b>Amici al bar dopo la partita</b></figure>
+    <figure class="ph ph-larga" data-foto="centro-panoramica.jpg"><span>Foto da inserire</span><b>Il centro visto da Via della Repubblica</b></figure>
+  </div>
+</section>
+
+<section class="band trovi">
+  <div class="wrap">
+    <h2>Cosa trovi al centro</h2>
+    <ul class="trovi-list">
+      <li><a href="spazi.html#calcio"><span class="t-nome">Calcio</span><span class="t-desc">Il campo nella struttura coperta, per la partita tra amici o l'allenamento.</span><span class="t-vai">Scopri</span></a></li>
+      <li><a href="spazi.html#tennis"><span class="t-nome">Tennis</span><span class="t-desc">Singolo o doppio, al coperto, quando vuoi tu.</span><span class="t-vai">Scopri</span></a></li>
+      <li><a href="tenda.html"><span class="t-nome">La tenda</span><span class="t-desc">Lo spazio per compleanni, cene di squadra e feste.</span><span class="t-vai">Scopri</span></a></li>
+      <li><a href="spazi.html#bar"><span class="t-nome">Bar e servizi</span><span class="t-desc">Il caffè prima, la birra dopo. Con i tavolini all'aperto e i bagni.</span><span class="t-vai">Scopri</span></a></li>
+      <li><a href="spazi.html#parco"><span class="t-nome">Parco giochi</span><span class="t-desc">Prato, alberi e giochi per i bambini, accanto al campo.</span><span class="t-vai">Scopri</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band recensioni" id="recensioni">
+  <div class="wrap rec-grid">
+    <div class="rec-score">
+      <h2>Cosa ne pensa chi ci viene</h2>
+      <p class="rec-num"><strong id="rec-totale">129+</strong><span>recensioni su Google</span></p>
+      <div class="stelle" id="rec-stelle" role="img"></div>
+      <p class="rec-media" id="rec-media"></p>
+      <a class="btn btn-bosco" id="link-google" href="#" target="_blank" rel="noopener">Leggi tutte su Google</a>
+    </div>
+    <div class="rec-list" id="rec-list"></div>
+  </div>
+</section>
+
+<section class="band finale">
+  <div class="wrap">
+    <h2>Il prossimo momento da ricordare inizia qui.</h2>
+    <p>Che sia una partita, un pomeriggio in famiglia o una festa da organizzare, il Centro Sportivo di Covo ti aspetta.</p>
+    <div class="ctas">
+      <a class="btn btn-bosco" href="prenota.html">Prenota un campo</a>
+      <a class="btn btn-linea" href="contatti.html">Contattaci</a>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prenota un campo — Centro Sportivo di Covo</title>
+<meta name="description" content="Prenota online il campo da calcio o da tennis al Centro Sportivo di Covo: scegli giorno, orario e numero di persone.">
+<!-- DA SOSTITUIRE con il dominio definitivo -->
+<link rel="canonical" href="https://example.com/prenota.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Prenota un campo — Centro Sportivo di Covo">
+<meta property="og:description" content="Prenota online il campo da calcio o da tennis al Centro Sportivo di Covo: scegli giorno, orario e numero di persone.">
+<meta property="og:image" content="assets/images/og-image.jpg"><!-- DA CREARE: 1200x630 -->
+<meta name="theme-color" content="#1E3B2F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/booking.css">
+
+</head>
+<body data-page="prenota">
+<!-- Header, footer e pulsanti fissi vengono inseriti da js/layout.js -->
+<main id="main">
+<section class="page-head prenota">
+  <div class="wrap">
+    <div class="page-head-grid">
+      <h1>Prenota un campo</h1>
+      <div>
+        <p class="lead">Scegli lo sport, il giorno e l'orario. Ci vuole meno di un minuto.</p>
+        <p class="demo-note" id="demo-note" hidden>Versione dimostrativa: prezzi e disponibilità sono di esempio.</p>
+      </div>
+    </div>
+
+    <div class="booking" id="booking">
+      <div class="panel">
+        <ol class="steps" aria-label="Passaggi della prenotazione">
+          <li><button type="button">Sport</button></li>
+          <li><button type="button">Giorno</button></li>
+          <li><button type="button">Orario</button></li>
+          <li><button type="button">I tuoi dati</button></li>
+        </ol>
+
+        <div class="step-panel" id="step-1">
+          <h3 tabindex="-1">Che sport vuoi giocare?</h3>
+          <div class="sport-grid" id="sport-grid"></div>
+        </div>
+
+        <div class="step-panel" id="step-2" hidden>
+          <h3 tabindex="-1" id="titolo-2">Che giorno vuoi giocare?</h3>
+          <div id="cal"></div>
+          <div class="step-actions"><button type="button" class="btn btn-indietro" data-go="1">Indietro</button></div>
+        </div>
+
+        <div class="step-panel" id="step-3" hidden>
+          <h3 tabindex="-1" id="titolo-3">Scegli l'orario</h3>
+          <div id="slots" aria-live="polite"></div>
+          <div class="step-actions"><button type="button" class="btn btn-indietro" data-go="2">Indietro</button></div>
+        </div>
+
+        <div class="step-panel" id="step-4" hidden>
+          <h3 tabindex="-1">I tuoi dati</h3>
+          <p class="sub">Li usiamo solo per questa prenotazione.</p>
+          <form id="form-dati" novalidate>
+            <div class="field">
+              <span class="label" id="l-gioc">Quanti siete?</span>
+              <div class="stepper" role="group" aria-labelledby="l-gioc">
+                <button type="button" class="icon-btn" data-gioc="-1" aria-label="Una persona in meno">−</button>
+                <output id="gioc" aria-live="polite">10</output>
+                <button type="button" class="icon-btn" data-gioc="1" aria-label="Una persona in più">+</button>
+                <span class="a-testa" id="a-testa"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-nome">Nome e cognome</label>
+              <input id="f-nome" name="nome" autocomplete="name" required aria-describedby="err-nome">
+              <p class="err" id="err-nome"></p>
+            </div>
+            <div class="field-2">
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email">
+                <p class="err" id="err-email"></p>
+              </div>
+              <div class="field">
+                <label for="f-tel">Telefono</label>
+                <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="err-telefono">
+                <p class="err" id="err-telefono"></p>
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" name="privacy" aria-describedby="err-privacy"><span>Acconsento al trattamento dei dati per gestire la prenotazione (informativa privacy da inserire).</span></label>
+            <p class="err" id="err-privacy"></p>
+            <div class="step-actions">
+              <button type="button" class="btn btn-indietro" data-go="3">Indietro</button>
+              <button type="submit" class="btn btn-giallo" id="conferma">Conferma prenotazione</button>
+            </div>
+            <p class="err" id="form-err" role="alert"></p>
+          </form>
+        </div>
+
+        <div class="step-panel" id="step-ok" hidden></div>
+      </div>
+
+      <aside class="riepilogo" aria-label="Riepilogo prenotazione">
+        <h3>Riepilogo</h3>
+        <dl>
+          <div><dt>Sport</dt><dd id="r-sport">—</dd></div>
+          <div><dt>Giorno</dt><dd id="r-data">—</dd></div>
+          <div><dt>Orario</dt><dd id="r-ora">—</dd></div>
+          <div><dt>Persone</dt><dd id="r-gioc">—</dd></div>
+          <div class="r-durata"><dt>Durata</dt><dd id="r-durata">—</dd></div>
+        </dl>
+        <p class="prezzo"><span>Totale</span><strong id="r-prezzo">—</strong></p>
+        <p class="r-nota" hidden></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band sapere">
+  <div class="wrap sapere-grid">
+    <h2>Da sapere prima di giocare</h2>
+    <dl class="info info-sapere">
+      <div><dt>Pagamento</dt><dd class="da-inserire">da inserire</dd></div>
+      <div><dt>Disdetta</dt><dd class="da-inserire">da inserire</dd></div>
+      <div><dt>Spogliatoi e docce</dt><dd class="da-inserire">da inserire</dd></div>
+      <div><dt>Attrezzatura</dt><dd class="da-inserire">da inserire</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

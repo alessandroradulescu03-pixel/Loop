@@ -1,0 +1,33 @@
+/*
+  VOICE   accogliente, di paese, curato: un posto dove si torna
+  IDEA    la mappa illustrata all'ingresso del centro: tutto parte da lì
+  PICTURE vista dall'alto del centro con le linee del campo che si tracciano
+  COLOUR  verde bosco dominante, gesso delle linee come fondo, giallo pallina come accento
+  TYPE    Instrument Serif per i titoli, Figtree per tutto il resto
+*/
+:root {
+  color-scheme: light;
+
+  --gesso: #EEF1E6;
+  --bianco: #FBFCF7;
+  --bosco: #1E3B2F;
+  --bosco-2: #2A4D3E;
+  --salvia: #9DB39A;
+  --salvia-chiaro: #D8E2CF;
+  --giallo: #E6CF3B;
+  --ink: #18211B;
+  --muted: #4D5B51;
+  --linea: #C5CFBC;
+  --campo: #3F7A4E;
+  --court: #3E7F86;
+  --errore: #A3361F;
+
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --r-s: 10px;
+  --r-m: 18px;
+  --r-l: 28px;
+  --wrap: 1240px;
+  --pad: max(5vw, 18px);
+}
