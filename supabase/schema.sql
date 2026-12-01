@@ -68,3 +68,20 @@ create policy "gestori leggono" on public.bookings
 drop policy if exists "gestori modificano" on public.bookings;
 create policy "gestori modificano" on public.bookings
   for update to authenticated using (true) with check (true);
+
+-- =========================================================
+-- Pannello admin (admin.html) — aggiunto il 01/12/2026
+-- Si può rieseguire anche se la parte sopra è già stata lanciata.
+-- =========================================================
+
+-- Le prenotazioni prese al telefono possono non avere l'email
+alter table public.bookings alter column customer_email drop not null;
+
+-- I gestori possono inserire prenotazioni (telefono, al banco) già confermate
+drop policy if exists "gestori inseriscono" on public.bookings;
+create policy "gestori inseriscono" on public.bookings
+  for insert to authenticated
+  with check (end_time > start_time);
+
+-- Indice per caricare velocemente agenda ed elenco per data
+create index if not exists bookings_data on public.bookings (booking_date, start_time);

@@ -10,12 +10,14 @@ index.html         home: mappa del centro, cosa trovi, recensioni
 spazi.html         calcio, tennis, bar e servizi, parco giochi
 tenda.html         la tenda per feste ed eventi
 prenota.html       prenotazione campi
+admin.html         area gestori: agenda, settimana, elenco, conferme (riservata)
 contatti.html      WhatsApp, Instagram, Facebook, indirizzo, orari
 assets/            favicon, images/ (foto reali da aggiungere)
 css/
   variables.css    colori, font, misure (identità del sito)
   style.css        layout e sezioni
   booking.css      modulo di prenotazione
+  admin.css        area gestori
 js/
   config.js        ⭐ TUTTI i dati modificabili (contatti, prezzi, orari, recensioni, Supabase)
   layout.js        header, menu e footer UGUALI per tutte le pagine (si modificano solo qui)
@@ -25,6 +27,10 @@ js/
     bookingUI.js       i 4 passaggi della prenotazione
     calendar.js        calendario
     validation.js      controlli del form
+  admin/
+    admin.js           viste e azioni dell'area gestori
+    adminService.js    dati: Supabase (col login del gestore) oppure demo
+    auth.js            login Supabase Auth
   utils/helpers.js
 supabase/schema.sql    tabella, sicurezza (RLS) e funzione per gli orari occupati
 ```
@@ -96,8 +102,28 @@ Sicurezza:
 - Le prenotazioni entrano come `in_attesa`. Il prezzo è calcolato nel browser: va considerato indicativo finché il gestore conferma.
 - **Mai** mettere la chiave `service_role` nel sito.
 
-Prossimo passo: pannello `/admin` con login Supabase per vedere, confermare e annullare le prenotazioni
-(le policy per gli utenti autenticati sono già nello schema).
+## Area gestori (`admin.html`)
+
+Pagina riservata per gestire le prenotazioni. Non è nel menu del sito e non viene indicizzata (`noindex`):
+si apre direttamente da `tuosito/admin.html`.
+
+- **Agenda**: il giorno ora per ora, una colonna per campo. Clic su una prenotazione = dettaglio, clic su "+ Libero" = prenotazione manuale.
+- **Settimana**: 7 giorni a colpo d'occhio con occupazione % di ogni giorno.
+- **Elenco**: ricerca (nome, telefono, email, codice), periodo, sport, stato, ordinamento, esporta CSV (si apre in Excel).
+- **Da confermare**: le richieste arrivate dal sito, con conferma in un clic (il numero compare anche nel titolo della scheda).
+- **Dettaglio**: chiama / WhatsApp / email al cliente, conferma, annulla, ripristina, note interne,
+  e dopo una conferma o un annullamento il messaggio WhatsApp per il cliente è già scritto.
+- **Nuova prenotazione**: per chi prenota al telefono o al bar; gli orari occupati sono bloccati.
+- Si aggiorna da solo ogni minuto. Tastiera: ← → cambia giorno/settimana, N nuova prenotazione, Esc chiude.
+
+**Demo**: senza Supabase si entra senza password e si vedono prenotazioni di esempio (le stesse occupate del sito demo,
+più quelle fatte da `prenota.html` nello stesso browser). Le modifiche restano nel browser; "Azzera modifiche demo" le cancella.
+
+**Con Supabase**:
+1. Riesegui `supabase/schema.sql` (in fondo c'è la parte nuova per il pannello: inserimento da parte dei gestori, email facoltativa).
+2. Authentication → Users → **Add user**: crea email e password per ogni gestore (spunta "Auto confirm").
+3. Su Authentication → Sign In / Providers disattiva **"Allow new users to sign up"**, così nessun altro può crearsi un account.
+4. Entra da `admin.html` con quelle credenziali. La sessione dura finché la scheda resta aperta.
 
 ## Da completare prima di presentarlo al cliente
 
